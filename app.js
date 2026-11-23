@@ -371,6 +371,12 @@ function weekLabel(id) {
   return WEEKS.find((w) => w.id === id)?.label || id;
 }
 
+function exerciseTarget(ex, weekId = state.week) {
+  const targets = ex?.targets || {};
+  if (targets[weekId]) return targets[weekId];
+  return Object.values(targets)[0] || "";
+}
+
 function progress() {
   const day = activeRoutine()[state.day];
   const done = day.exercises.filter((ex) => {
@@ -398,7 +404,7 @@ function sessionRows(session) {
   const byId = Object.fromEntries((session.notes || []).map((n) => [n.exerciseId, n]));
   (day?.exercises || []).forEach((ex) => {
     const n = byId[ex.id];
-    rows.push([ex.name, ex.targets[session.week] || "", ex.rest, n?.done ? "Sì" : "", (n?.text || "").trim() || "-"]);
+    rows.push([ex.name, exerciseTarget(ex, session.week), ex.rest, n?.done ? "Sì" : "", (n?.text || "").trim() || "-"]);
   });
   return rows;
 }
@@ -489,6 +495,7 @@ function renderWorkout() {
         </button>
       `).join("")}
     </div>
+    ${day.circuit ? `<div class="circuit-banner">${escapeHtml(day.circuitNote || "CIRCUITO da fare tutto di fila.")}</div>` : ""}
     <div class="filters">
       <div>
         <label>Periodo</label>
@@ -539,7 +546,7 @@ function renderExercise(ex) {
           ${parseRestSeconds(ex.rest, ex.restSec) ? `<button class="badge timer-btn" data-timer="${ex.id}" type="button">Recupero ${escapeHtml(ex.rest)}</button>` : `<span class="badge">Recupero ${escapeHtml(ex.rest)}</span>`}
         </div>
       </div>
-      <div class="target">Target: <b>${escapeHtml(ex.targets[state.week])}</b></div>
+      <div class="target">Target: <b>${escapeHtml(exerciseTarget(ex))}</b></div>
       ${ex.note ? `<p class="muted" style="margin-top:-6px">${escapeHtml(ex.note)}</p>` : ""}
       <label>Le tue note</label>
       <textarea data-note="${ex.id}" placeholder="Ripetizioni fatte, kg, hold, sensazioni…">${escapeHtml(today?.text || "")}</textarea>

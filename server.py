@@ -145,6 +145,7 @@ VALID_EXERCISE_IDS = {
     "d1-pullups", "d1-dips", "d1-mu", "d1-fl", "d1-bap", "d1-chin", "d1-push", "d1-aus", "d1-df", "d1-lr",
     "d2-chin", "d2-bardips", "d2-oap", "d2-bl", "d2-hs", "d2-barset", "d2-vpush", "d2-aus", "d2-arms", "d2-abs",
     "d3-mu", "d3-fl", "d3-flr", "d3-bap", "d3-bl", "d3-hs", "d3-lsit", "d3-ladder", "d3-wheel",
+    "c3-mu", "c3-flr", "c3-bl", "c3-bap", "c3-stepup", "c3-pistol", "c3-hs", "c3-pudips", "c3-lsit",
 }
 
 

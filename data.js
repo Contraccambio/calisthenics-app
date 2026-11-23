@@ -82,6 +82,23 @@ const NEXT = {
       { id: "n2-df", name: "Dragon flag + 1 negativa", rest: "1'30\"", restSec: 90, targets: { w78: "3x10\"", w910: "3x15\"", w11: "4x15\"", s12: "4x15\"" } },
       { id: "n2-abs", name: "Addominali alle parallele", rest: "1'30\"", restSec: 90, targets: { w78: "3x10", w910: "3x10", w11: "3x10", s12: "3x10" } }
     ]
+  },
+  3: {
+    title: "Circuito",
+    focus: "Tutto di fila dalla settimana 7",
+    circuit: true,
+    circuitNote: "CIRCUITO da fare tutto di fila, dalla settimana 7 in poi. Non è a fasi (stessi target in 7–8, 9–10, 11 e 12).",
+    exercises: [
+      { id: "c3-mu", name: "Muscle up", rest: "2'30\"–3'", restSec: 150, skill: true, note: "Chi li ha liberi deve zavorrare.", targets: { w78: "5x3, 5x2, 5x1", w910: "5x3, 5x2, 5x1", w11: "5x3, 5x2, 5x1", s12: "5x3, 5x2, 5x1" } },
+      { id: "c3-flr", name: "Front lever raises", rest: "2'", restSec: 120, skill: true, targets: { w78: "4x3/4", w910: "4x3/4", w11: "4x3/4", s12: "4x3/4" } },
+      { id: "c3-bl", name: "Back lever", rest: "2'", restSec: 120, skill: true, targets: { w78: "4x max", w910: "4x max", w11: "4x max", s12: "4x max" } },
+      { id: "c3-bap", name: "Bent arm planche", rest: "2'", restSec: 120, skill: true, targets: { w78: "4x max", w910: "4x max", w11: "4x max", s12: "4x max" } },
+      { id: "c3-stepup", name: "Step up", rest: "1'30\"", restSec: 90, targets: { w78: "3x10 per lato", w910: "3x10 per lato", w11: "3x10 per lato", s12: "3x10 per lato" } },
+      { id: "c3-pistol", name: "Pistol squat", rest: "1'30\"", restSec: 90, targets: { w78: "3x4/5 per lato", w910: "3x4/5 per lato", w11: "3x4/5 per lato", s12: "3x4/5 per lato" } },
+      { id: "c3-hs", name: "Handstand", rest: "1'30\"", restSec: 90, skill: true, note: "Come Giorno 1: ognuno esegue le proprie progressioni.", targets: { w78: "Propedeutiche personali", w910: "Propedeutiche personali", w11: "Propedeutiche personali", s12: "Propedeutiche personali" } },
+      { id: "c3-pudips", name: "Pull ups + Dips circuito", rest: "Tutto di fila", restSec: 0, note: "Circuito: 5+5, 4+4, 3+3, 2+2, 1+1 senza pause tra le coppie.", targets: { w78: "5+5, 4+4, 3+3, 2+2, 1+1", w910: "5+5, 4+4, 3+3, 2+2, 1+1", w11: "5+5, 4+4, 3+3, 2+2, 1+1", s12: "5+5, 4+4, 3+3, 2+2, 1+1" } },
+      { id: "c3-lsit", name: "L-sit", rest: "2'", restSec: 120, skill: true, targets: { w78: "3x max", w910: "3x max", w11: "3x max", s12: "3x max" } }
+    ]
   }
 };
 
