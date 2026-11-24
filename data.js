@@ -4,7 +4,7 @@ export const ROUTINE = {
     focus: "Trazioni, dips, front lever, planche",
     exercises: [
       { id: "d1-pullups", name: "Pull ups", rest: "2'", restSec: 120, targets: { w12: "4x5", w34: "4x6", w56: "5x4" } },
-      { id: "d1-dips", name: "Dips parallele", rest: "EMOM", restSec: 60, targets: { w12: "7 min: 5–6 reps", w34: "8 min: 5–6 reps", w56: "9 min: 5–6 reps" } },
+      { id: "d1-dips", name: "Dips parallele", rest: "EMOM", restSec: 60, targets: { w12: "7 min: 10–11 reps", w34: "8 min: 10–11 reps", w56: "9 min: 10–11 reps" } },
       { id: "d1-mu", name: "Muscle ups (assistiti)", rest: "2'", restSec: 120, targets: { w12: "3x3", w34: "4x3", w56: "3x4" }, skill: true },
       { id: "d1-fl", name: "Front lever", rest: "2'", restSec: 120, targets: { w12: "3x max", w34: "3x max", w56: "4x max" }, skill: true },
       { id: "d1-bap", name: "Bent arm planche", rest: "2'", restSec: 120, targets: { w12: "3x max", w34: "3x max", w56: "4x max" }, skill: true },
