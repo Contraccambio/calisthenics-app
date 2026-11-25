@@ -8,7 +8,7 @@ export const ROUTINE = {
       { id: "d1-mu", name: "Muscle ups (assistiti)", rest: "2'", restSec: 120, targets: { w12: "3x3", w34: "4x3", w56: "3x4" }, skill: true },
       { id: "d1-fl", name: "Front lever", rest: "2'", restSec: 120, targets: { w12: "3x max", w34: "3x max", w56: "4x max" }, skill: true },
       { id: "d1-bap", name: "Bent arm planche", rest: "2'", restSec: 120, targets: { w12: "3x max", w34: "3x max", w56: "4x max" }, skill: true },
-      { id: "d1-chin", name: "Chin ups", rest: "1'30\"", restSec: 90, targets: { w12: "4x5 (fermo alla fronte 5\")", w34: "4x6", w56: "5x6" } },
+      { id: "d1-chin", name: "Chin ups", rest: "EMOM", restSec: 60, targets: { w12: "5 min: 5 reps", w34: "6 min: 6 reps", w56: "7 min: 7 reps" } },
       { id: "d1-push", name: "Push ups", rest: "30\"", restSec: 30, targets: { w12: "Ladder 1-3-5-7-9-7-5-3-1", w34: "Ladder 1-3-5-7-9-7-5-3-1", w56: "Ladder 1-9-1" } },
       { id: "d1-aus", name: "Australian one arm", rest: "1'", restSec: 60, targets: { w12: "3x6 / braccio", w34: "3x8 / braccio", w56: "3x10 / braccio" } },
       { id: "d1-df", name: "Dragon flag", rest: "1'30\"", restSec: 90, targets: { w12: "4x8", w34: "3x8", w56: "4x10" } },
@@ -60,7 +60,7 @@ const NEXT = {
       { id: "n1-fl", name: "Front lever", rest: "2'", restSec: 120, targets: { w78: "4x max", w910: "4x max", w11: "4x max", s12: "4x max" }, skill: true, section: "Skills" },
       { id: "n1-icm", name: "Ice cream maker", rest: "1'30\" / 2'", restSec: 90, targets: { w78: "3x3", w910: "3x4", w11: "4x4", s12: "4x4" }, skill: true },
       { id: "n1-bap", name: "Bent arm planche", rest: "2'", restSec: 120, targets: { w78: "3x max", w910: "3x max", w11: "3x max", s12: "3x max" }, skill: true },
-      { id: "n1-chin", name: "Chin ups", rest: "EMOM", restSec: 60, targets: { w78: "EMOM 5'", w910: "EMOM 6'", w11: "EMOM 7'", s12: "EMOM 7'" } },
+      { id: "n1-chin", name: "Chin ups", rest: "EMOM", restSec: 60, targets: { w78: "5 min: 8 reps", w910: "6 min: 9 reps", w11: "7 min: 10 reps", s12: "7 min: 10 reps" } },
       { id: "n1-archer", name: "Archer push ups", rest: "1'30\"", restSec: 90, targets: { w78: "3x4", w910: "4x4", w11: "4x5", s12: "4x5" } },
       { id: "n1-lr", name: "Leg raises", rest: "1'30\"", restSec: 90, targets: { w78: "4x10", w910: "4x10", w11: "4x10", s12: "4x10" } },
       { id: "n1-hollow", name: "Hollow body", rest: "1'", restSec: 60, targets: { w78: "3x max", w910: "3x max", w11: "3x max", s12: "3x max" } }
