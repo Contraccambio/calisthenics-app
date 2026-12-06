@@ -14,6 +14,7 @@ const state = {
 
 const crono = {
   mode: "stopwatch",
+  kind: "stopwatch",
   running: false,
   baseMs: 0,
   startedAt: 0,
@@ -160,9 +161,27 @@ function toggleDone(exerciseId) {
 function startTimerForExercise(exerciseId) {
   const ex = findExercise(exerciseId);
   if (!ex) return;
+  if (isEmom(ex)) {
+    const seconds = emomTotalSeconds(ex);
+    startRestCountdown(seconds, `${ex.name} · ${emomClockLabel(ex)}`, "emom");
+    return;
+  }
   const seconds = parseRestSeconds(ex.rest, ex.restSec);
   if (seconds) startRestCountdown(seconds, `${ex.name} · ${ex.rest}`);
   else startCronoFresh(ex.name);
+}
+
+function isEmom(ex) {
+  return /emom/i.test(String(ex?.rest || ""));
+}
+
+function emomTotalSeconds(ex) {
+  const match = String(exerciseTarget(ex) || "").match(/(\d+)\s*min/i);
+  return match ? Number(match[1]) * 60 : 60;
+}
+
+function emomClockLabel(ex) {
+  return `${emomTotalSeconds(ex) / 60} min`;
 }
 
 function activeRoutine() {
@@ -221,6 +240,7 @@ function cronoElapsed() {
 function persistCrono() {
   sessionStorage.setItem(CRONO_KEY, JSON.stringify({
     mode: crono.mode,
+    kind: crono.kind,
     running: crono.running,
     baseMs: crono.baseMs,
     startedAt: crono.startedAt,
@@ -255,6 +275,7 @@ function ensureCronoTick() {
 
 function startCronoFresh(label) {
   crono.mode = "stopwatch";
+  crono.kind = "stopwatch";
   crono.restTotalMs = 0;
   crono.label = label || "";
   crono.baseMs = 0;
@@ -297,6 +318,7 @@ function resetCrono() {
   crono.finished = false;
   if (leaveRest || crono.mode !== "rest") {
     crono.mode = "stopwatch";
+    crono.kind = "stopwatch";
     crono.restTotalMs = 0;
     crono.label = "";
   }
@@ -304,9 +326,10 @@ function resetCrono() {
   paintCrono();
 }
 
-function startRestCountdown(seconds, label) {
+function startRestCountdown(seconds, label, kind = "rest") {
   if (!seconds) return;
   crono.mode = "rest";
+  crono.kind = kind;
   crono.restTotalMs = seconds * 1000;
   crono.label = label || "";
   crono.baseMs = 0;
@@ -341,13 +364,13 @@ function paintCrono() {
       crono.baseMs = crono.restTotalMs;
       crono.startedAt = 0;
       persistCrono();
-      flashSaved("Recupero finito");
+      flashSaved(crono.kind === "emom" ? "EMOM finito" : "Recupero finito");
       if (navigator.vibrate) navigator.vibrate([200, 80, 200]);
     }
   }
 
   if (digits) digits.textContent = formatClock(displayMs);
-  if (mode) mode.textContent = crono.mode === "rest" ? "Recupero" : "Cronometro";
+  if (mode) mode.textContent = crono.kind === "emom" ? "EMOM" : crono.mode === "rest" ? "Recupero" : "Cronometro";
   if (sub) sub.textContent = crono.label;
   root.classList.toggle("is-rest", crono.mode === "rest");
   root.classList.toggle("is-done", crono.mode === "rest" && (crono.finished || displayMs <= 0));
@@ -518,6 +541,16 @@ function renderWorkout() {
   `;
 }
 
+function timerBadge(ex) {
+  if (isEmom(ex)) {
+    return `<button class="badge timer-btn" data-timer="${ex.id}" type="button">EMOM ${escapeHtml(emomClockLabel(ex))}</button>`;
+  }
+  if (parseRestSeconds(ex.rest, ex.restSec)) {
+    return `<button class="badge timer-btn" data-timer="${ex.id}" type="button">Recupero ${escapeHtml(ex.rest)}</button>`;
+  }
+  return `<span class="badge">Recupero ${escapeHtml(ex.rest)}</span>`;
+}
+
 function renderExerciseList(exercises) {
   let lastSection = "";
   return exercises.map((ex) => {
@@ -542,7 +575,7 @@ function renderExercise(ex) {
         </label>
         <div class="row">
           ${ex.skill ? `<span class="badge skill">Skill</span>` : ""}
-          ${parseRestSeconds(ex.rest, ex.restSec) ? `<button class="badge timer-btn" data-timer="${ex.id}" type="button">Recupero ${escapeHtml(ex.rest)}</button>` : `<span class="badge">Recupero ${escapeHtml(ex.rest)}</span>`}
+          ${timerBadge(ex)}
         </div>
       </div>
       <div class="target">Target: <b>${escapeHtml(exerciseTarget(ex))}</b></div>
@@ -632,8 +665,7 @@ function bindEvents() {
     btn.addEventListener("click", () => {
       const ex = findExercise(btn.dataset.timer);
       if (!ex) return;
-      const seconds = parseRestSeconds(ex.rest, ex.restSec);
-      if (seconds) startRestCountdown(seconds, `${ex.name} · ${ex.rest}`);
+      startTimerForExercise(ex.id);
     });
   });
   document.getElementById("completeBtn")?.addEventListener("click", completeSession);
