@@ -9,7 +9,7 @@ export const ROUTINE = {
       { id: "d1-fl", name: "Front lever", rest: "2'", restSec: 120, targets: { w12: "3x max", w34: "3x max", w56: "4x max" }, skill: true },
       { id: "d1-bap", name: "Bent arm planche", rest: "2'", restSec: 120, targets: { w12: "3x max", w34: "3x max", w56: "4x max" }, skill: true },
       { id: "d1-chin", name: "Chin ups", rest: "EMOM", restSec: 60, targets: { w12: "5 min: 5 reps", w34: "6 min: 6 reps", w56: "7 min: 7 reps" } },
-      { id: "d1-push", name: "Push ups", rest: "30\"", restSec: 30, targets: { w12: "Ladder 1-3-5-7-9-7-5-3-1", w34: "Ladder 1-3-5-7-9-7-5-3-1", w56: "Ladder 1-9-1" } },
+      { id: "d1-push", name: "Push ups", rest: "30\"", restSec: 30, targets: { w12: "Ladder 1-3-5-7-9-7-5-3-1", w34: "Ladder 1-3-5-7-9-7-5-3-1", w56: "Ladder 1-3-5-7-9-7-5-3-1" } },
       { id: "d1-aus", name: "Australian one arm", rest: "1'", restSec: 60, targets: { w12: "3x6 / braccio", w34: "3x8 / braccio", w56: "3x10 / braccio" } },
       { id: "d1-df", name: "Dragon flag", rest: "1'30\"", restSec: 90, targets: { w12: "4x8", w34: "3x8", w56: "4x10" } },
       { id: "d1-lr", name: "Leg raises", rest: "1'30\"", restSec: 90, targets: { w12: "3x8", w34: "3x10", w56: "3x12" } }
