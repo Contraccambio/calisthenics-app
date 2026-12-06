@@ -149,18 +149,6 @@ input:focus, textarea:focus, select:focus {
 .seg span { font-size: 11px; }
 a.seg { color: inherit; text-align: center; display: block; }
 
-.circuit-banner {
-  margin: 0 0 12px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: rgba(125, 255, 194, 0.12);
-  border: 1px solid rgba(125, 255, 194, 0.28);
-  color: var(--accent-2);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 
 .section-label {

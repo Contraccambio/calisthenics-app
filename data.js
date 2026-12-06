@@ -86,8 +86,6 @@ const NEXT = {
   3: {
     title: "Circuito",
     focus: "Tutto di fila dalla settimana 7",
-    circuit: true,
-    circuitNote: "CIRCUITO da fare tutto di fila, dalla settimana 7 in poi. Non è a fasi (stessi target in 7–8, 9–10, 11 e 12).",
     exercises: [
       { id: "c3-mu", name: "Muscle up", rest: "2'30\"–3'", restSec: 150, skill: true, note: "Chi li ha liberi deve zavorrare.", targets: { w78: "5x3, 5x2, 5x1", w910: "5x3, 5x2, 5x1", w11: "5x3, 5x2, 5x1", s12: "5x3, 5x2, 5x1" } },
       { id: "c3-flr", name: "Front lever raises", rest: "2'", restSec: 120, skill: true, targets: { w78: "4x3/4", w910: "4x3/4", w11: "4x3/4", s12: "4x3/4" } },

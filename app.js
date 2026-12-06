@@ -495,7 +495,6 @@ function renderWorkout() {
         </button>
       `).join("")}
     </div>
-    ${day.circuit ? `<div class="circuit-banner">${escapeHtml(day.circuitNote || "CIRCUITO da fare tutto di fila.")}</div>` : ""}
     <div class="filters">
       <div>
         <label>Periodo</label>
